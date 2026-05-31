@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Volley Performance Kampı</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* =============================================
+           RENK PALETİ (CSS Custom Properties)
+           =============================================
+           Primary:   #2563EB  – elektrik kraliyet mavisi
+           Dark bg:   #0B1426  – derin lacivert
+           Surfaces:  #EFF6FF / #DBEAFE / #EEF2FF
+           Text:      #0B1426 / #3D5A80 / #7899BC
+           ============================================= */
+        :root {
+            --clr-primary:        #2563EB;
+            --clr-primary-hover:  #1D4ED8;
+            --clr-primary-glow:   rgba(37, 99, 235, 0.22);
+            --clr-primary-light:  #BFDBFE;
+
+            --clr-dark:           #0B1426;
+            --clr-dark-border:    #1C2E4A;
+            --clr-dark-surface:   #162038;
+
+            --clr-bg-body:        #F8FAFD;
+            --clr-bg-hero:        #EFF6FF;
+            --clr-bg-vision:      #DBEAFE;
+            --clr-bg-contact:     #EEF2FF;
+
+            --clr-text:           #0B1426;
+            --clr-text-secondary: #3D5A80;
+            --clr-text-muted:     #7899BC;
+            --clr-text-footer:    #5B7A9A;
+
+            --clr-card-num:       #BFCFDE;
+            --clr-card-border:    #D1E4F7;
+            --clr-input-border:   #C3D9F5;
+
+            --clr-footer-brand:   #93C5FD;
+            --clr-social-bg:      #1C2E4A;
+        }
+
+        /* Genel Stil Tanımlamaları */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--clr-bg-body);
+            color: var(--clr-text);
+            overflow-x: hidden;
+        }
+
+        /* Üst Menü (Navbar) */
+        header {
+            background-color: var(--clr-dark);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--clr-dark-border);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--clr-primary);
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 16px;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--clr-text-muted);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--clr-primary-light);
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #fff;
+        }
+
+        .login-btn {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .login-btn i {
+            color: var(--clr-primary-light);
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--clr-primary);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* Hero Bölümü (Giriş) */
+        .hero-section {
+            margin-top: 65px;
+            display: flex;
+            min-height: calc(100vh - 65px);
+            background-color: var(--clr-bg-hero);
+        }
+
+        .hero-left {
+            flex: 1;
+            padding: 80px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .orange-line {
+            width: 80px;
+            height: 4px;
+            background-color: var(--clr-primary);
+            margin-bottom: 30px;
+        }
+
+        .hero-left h1 {
+            font-size: calc(32px + 2vw);
+            font-weight: 900;
+            line-height: 0.95;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 40px;
+            color: var(--clr-dark);
+        }
+
+        .cta-btn {
+            background-color: var(--clr-primary);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 30px;
+            cursor: pointer;
+            width: fit-content;
+            box-shadow: 0 4px 15px var(--clr-primary-glow);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--clr-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Sağ Taraf - Orijinal Resim Linkin */
+        .hero-right {
+            flex: 1;
+            background-image: url('https://images.pexels.com/photos/1263426/pexels-photo-1263426.jpeg');
+            background-size: cover;
+            background-position: center top;
+            min-height: 500px;
+        }
+
+        /* Hizmetlerimiz Bölümü */
+        .services-section {
+            padding: 100px 50px;
+            background-color: var(--clr-bg-body);
+        }
+
+        .services-section h2 {
+            font-size: calc(28px + 1vw);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            letter-spacing: -1px;
+        }
+
+        /* 5'li kart yapısı için optimize edilmiş esnek grid tasarımı */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(11, 20, 38, 0.07);
+            position: relative;
+            border-bottom: 4px solid transparent;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--clr-primary);
+        }
+
+        .card-number {
+            font-size: 56px;
+            font-weight: 900;
+            color: var(--clr-card-num);
+            line-height: 1;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--clr-primary);
+            display: inline-block;
+            vertical-align: top;
+            margin-top: 5px;
+            line-height: 1.2;
+        }
+
+        .card-text {
+            color: var(--clr-text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 30px 0 15px 0;
+            flex-grow: 1;
+        }
+
+        .detail-btn {
+            display: inline-block;
+            border: 1px solid var(--clr-primary);
+            color: var(--clr-primary);
+            padding: 10px 25px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.3s, color 0.3s;
+            width: fit-content;
+        }
+
+        .detail-btn:hover {
+            background-color: var(--clr-primary);
+            color: white;
+        }
+
+        /* Kalite/Vizyon Bölümü */
+        .vision-section {
+            display: flex;
+            background-color: var(--clr-bg-vision);
+            align-items: center;
+        }
+
+        .vision-left {
+            flex: 1;
+            padding: 100px 50px;
+        }
+
+        .vision-left h2 {
+            font-size: calc(30px + 1.5vw);
+            font-weight: 900;
+            line-height: 1;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+        }
+
+        .vision-left p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--clr-text-secondary);
+            max-width: 550px;
+        }
+
+        /* Sağ Taraf - Orijinal Resim Linkin */
+        .vision-right {
+            flex: 1;
+            background-image: url('https://images.pexels.com/photos/6203521/pexels-photo-6203521.jpeg');
+            background-size: cover;
+            background-position: center;
+            min-height: 550px;
+            align-self: stretch;
+        }
+
+        /* İletişim Bölümü */
+        .contact-section {
+            padding: 100px 50px;
+            background-color: var(--clr-bg-contact);
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info h2 {
+            font-size: calc(26px + 1vw);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .contact-method i {
+            color: var(--clr-primary);
+            font-size: 24px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .contact-method a {
+            color: var(--clr-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-method a:hover {
+            color: var(--clr-primary);
+        }
+
+        .contact-form {
+            flex: 1.2;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--clr-input-border);
+            background-color: #fff;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--clr-primary);
+        }
+
+        .contact-form textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        /* Alt Bilgi (Footer) */
+        footer {
+            background-color: var(--clr-dark);
+            color: white;
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--clr-dark-border);
+            padding-bottom: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer-brand {
+            font-size: calc(32px + 2vw);
+            font-weight: 900;
+            color: var(--clr-footer-brand);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin: 20px 0;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            background-color: var(--clr-social-bg);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--clr-primary);
+            color: white;
+        }
+
+        .footer-bottom {
+            color: var(--clr-text-footer);
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* MOBİL VE TABLET MEDYA SORGULARI */
+        @media (max-width: 968px) {
+            header {
+                padding: 15px 25px;
+            }
+            nav {
+                display: none;
+            }
+            .hero-section {
+                flex-direction: column;
+            }
+            .hero-left {
+                padding: 50px 20px;
+                text-align: center;
+                align-items: center;
+            }
+            .hero-right {
+                min-height: 350px;
+                width: 100%;
+                background-image: url('https://images.pexels.com/photos/1263426/pexels-photo-1263426.jpeg');
+                background-size: cover;
+                background-position: center center;
+                display: block !important;
+            }
+            .services-section, .contact-section {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .vision-section {
+                flex-direction: column-reverse;
+            }
+            .vision-left {
+                padding: 50px 20px;
+                text-align: center;
+            }
+            .vision-right {
+                min-height: 350px;
+                width: 100%;
+                background-image: url('https://images.pexels.com/photos/6203521/pexels-photo-6203521.jpeg');
+                background-size: cover;
+                background-position: center center;
+                display: block !important;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .footer-top {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo-area">
+            <i class="fa-solid fa-volleyball logo-icon"></i>
+            <div class="logo-text">
+                Elite Volley
+                <span>Performance</span>
+            </div>
+        </a>
+        <nav>
+            <a href="#" class="active">Ana Sayfa</a>
+            <a href="#randevu">Online Randevu</a>
+            <a href="#programlar">Program Listesi</a>
+            <a href="#iletisim">İletişim</a>
+        </nav>
+        <div class="nav-right">
+            <a href="#login" class="login-btn">
+                <i class="fa-solid fa-circle-user"></i> Log In
+            </a>
+            <div class="cart-icon">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <span class="cart-badge">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-left">
+            <div class="orange-line"></div>
+            <h1>Elite Voleybol<br>Performans<br>Kampı</h1>
+            <button class="cta-btn">Kampa Katılın</button>
+        </div>
+        <div class="hero-right"></div>
+    </section>
+
+    <section class="services-section" id="programlar">
+        <h2>Özel Hizmetimiz</h2>
+        <div class="cards-container">
+            <div class="service-card">
+                <div>
+                    <span class="card-number">01</span>
+                    <span class="card-title">Teknik<br>Gelişim</span>
+                </div>
+                <p class="card-text">Manşet, parmak pas, servis, smaç ve blok tekniklerinde ustalaşarak oyun kalitenizi artırıyoruz.</p>
+                <a href="#" class="detail-btn">Detaylı Bilgi</a>
+            </div>
+            <div class="service-card">
+                <div>
+                    <span class="card-number">02</span>
+                    <span class="card-title">Fiziksel<br>Performans</span>
+                </div>
+                <p class="card-text">Sıçrama yüksekliği, patlayıcı kuvvet, çeviklik ve dayanıklılığı geliştiren özel voleybol antrenmanları.</p>
+                <a href="#" class="detail-btn">Detaylı Bilgi</a>
+            </div>
+            <div class="service-card">
+                <div>
+                    <span class="card-number">03</span>
+                    <span class="card-title">Taktiksel<br>Analiz</span>
+                </div>
+                <p class="card-text">Rakip okuma, saha yerleşimi, oyun sistemleri ve maç stratejileriyle karar verme becerinizi geliştiriyoruz.</p>
+                <a href="#" class="detail-btn">Detaylı Bilgi</a>
+            </div>
+            <div class="service-card">
+                <div>
+                    <span class="card-number">04</span>
+                    <span class="card-title">Mental<br>Hazırlık</span>
+                </div>
+                <p class="card-text">Konsantrasyon, özgüven, stres yönetimi ve maç içi odaklanma becerilerinizi güçlendiriyoruz.</p>
+                <a href="#" class="detail-btn">Detaylı Bilgi</a>
+            </div>
+            <div class="service-card">
+                <div>
+                    <span class="card-number">05</span>
+                    <span class="card-title">Performans<br>Takibi</span>
+                </div>
+                <p class="card-text">Düzenli ölçümler ve analizlerle gelişiminizi takip edin, hedeflerinize daha hızlı ulaştırıyoruz.</p>
+                <a href="#" class="detail-btn">Detaylı Bilgi</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="vision-section">
+        <div class="vision-left">
+            <h2>Voleybolda<br>Mükemmelliğin<br>Elite Standartı</h2>
+            <p>Modern antrenman yöntemleri ve bilimsel yaklaşımlar doğrultusunda hazırlanan çalışmalar; servis, manşet, pas, smaç ve blok tekniklerinin gelişimini desteklerken, saha içi karar verme ve oyun okuma becerilerinin de ilerlemesine katkı sağlar. Düzenli performans analizleri sayesinde sporcuların gelişim süreçleri takip edilir ve antrenman programları sürekli olarak güncellenir.</p>
+        </div>
+        <div class="vision-right"></div>
+    </section>
+
+    <section class="contact-section" id="iletisim">
+        <div class="contact-info">
+            <h2>İletişim Bilgileri</h2>
+            <div class="contact-method">
+                <i class="fa-solid fa-phone"></i>
+                <a href="tel:++905062414329">+90 506 241 4329</a>
+            </div>
+            <div class="contact-method">
+                <i class="fa-solid fa-envelope"></i>
+                <a href="mailto:dogankurtoglu33@icloud.com">dogankurtoglu33@icloud.com</a>
+            </div>
+        </div>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Mesajınız başarıyla gönderildi!');">
+            <div class="form-row">
+                <input type="text" placeholder="İsim" required>
+                <input type="email" placeholder="E-posta" required>
+            </div>
+            <textarea placeholder="Mesajınız" required></textarea>
+            <button type="submit" class="cta-btn" style="border-radius: 4px; padding: 12px 30px;">Gönder</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="footer-top">
+            <a href="#" class="footer-logo">
+                <i class="fa-solid fa-volleyball logo-icon"></i>
+                <div class="logo-text" style="color: white;">Elite Volley<span>Performance</span></div>
+            </a>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-brand">ELITE VOLLEY</div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Elite Volley Performance. Tüm Hakları Saklıdır.</p>
+            <p>Built with passion for volleyball.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
