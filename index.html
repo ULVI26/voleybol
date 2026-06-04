@@ -9,8 +9,8 @@
         /* =============================================
            RENK PALETİ (CSS Custom Properties)
            =============================================
-           Primary:   #2563EB  – elektrik kraliyet mavisi
-           Dark bg:   #0B1426  – derin lacivert
+           Primary:   #2563EB – elektrik kraliyet mavisi
+           Dark bg:   #0B1426 – derin lacivert
            Surfaces:  #EFF6FF / #DBEAFE / #EEF2FF
            Text:      #0B1426 / #3D5A80 / #7899BC
            ============================================= */
@@ -26,6 +26,7 @@
 
             --clr-bg-body:        #F8FAFD;
             --clr-bg-hero:        #EFF6FF;
+            --clr-bg-about:       #EFF6FF; /* Hakkımızda alanı için yumuşak mavi tonu */
             --clr-bg-vision:      #DBEAFE;
             --clr-bg-contact:     #EEF2FF;
 
@@ -158,6 +159,13 @@
             border-radius: 50%;
         }
 
+        .menu-toggle {
+            display: none;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
         /* Hero Bölümü (Giriş) */
         .hero-section {
             margin-top: 65px;
@@ -212,13 +220,75 @@
             transform: translateY(-2px);
         }
 
-        /* Sağ Taraf - Orijinal Resim Linkin */
+        /* Sağ Taraf - Kahraman Resmi */
         .hero-right {
             flex: 1;
             background-image: url('https://images.pexels.com/photos/1263426/pexels-photo-1263426.jpeg');
             background-size: cover;
             background-position: center top;
             min-height: 500px;
+        }
+
+        /* HAKKIMIZDA BÖLÜMÜ (YENİ EKLENEN KISIM) */
+        .about-section {
+            padding: 100px 50px;
+            background-color: var(--clr-bg-about);
+            border-top: 1px solid var(--clr-card-border);
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-text h2 {
+            font-size: calc(28px + 1vw);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+            color: var(--clr-dark);
+        }
+
+        .about-text p {
+            color: var(--clr-text-secondary);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--clr-card-border);
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(11, 20, 38, 0.03);
+        }
+
+        .stat-card h3 {
+            font-size: 38px;
+            font-weight: 900;
+            color: var(--clr-primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 13px;
+            color: var(--clr-text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         /* Hizmetlerimiz Bölümü */
@@ -235,7 +305,6 @@
             letter-spacing: -1px;
         }
 
-        /* 5'li kart yapısı için optimize edilmiş esnek grid tasarımı */
         .cards-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -333,7 +402,6 @@
             max-width: 550px;
         }
 
-        /* Sağ Taraf - Orijinal Resim Linkin */
         .vision-right {
             flex: 1;
             background-image: url('https://images.pexels.com/photos/6203521/pexels-photo-6203521.jpeg');
@@ -497,8 +565,27 @@
             header {
                 padding: 15px 25px;
             }
+            .menu-toggle {
+                display: block;
+            }
             nav {
                 display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background-color: var(--clr-dark);
+                padding: 20px;
+                border-bottom: 1px solid var(--clr-dark-border);
+                gap: 15px;
+            }
+            nav.open {
+                display: flex;
+            }
+            nav a {
+                width: 100%;
+                padding: 5px 0;
             }
             .hero-section {
                 flex-direction: column;
@@ -511,14 +598,16 @@
             .hero-right {
                 min-height: 350px;
                 width: 100%;
-                background-image: url('https://images.pexels.com/photos/1263426/pexels-photo-1263426.jpeg');
-                background-size: cover;
-                background-position: center center;
                 display: block !important;
             }
-            .services-section, .contact-section {
+            .about-section, .services-section, .contact-section {
                 padding-left: 20px;
                 padding-right: 20px;
+            }
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
             }
             .vision-section {
                 flex-direction: column-reverse;
@@ -530,23 +619,18 @@
             .vision-right {
                 min-height: 350px;
                 width: 100%;
-                background-image: url('https://images.pexels.com/photos/6203521/pexels-photo-6203521.jpeg');
-                background-size: cover;
-                background-position: center center;
                 display: block !important;
             }
             .form-row {
                 flex-direction: column;
                 gap: 15px;
             }
-            .footer-top {
+            .footer-top, .footer-bottom {
                 flex-direction: column;
                 text-align: center;
             }
-            .footer-bottom {
-                flex-direction: column;
-                gap: 10px;
-                text-align: center;
+            .social-icons {
+                justify-content: center;
             }
         }
     </style>
@@ -561,9 +645,9 @@
                 <span>Performance</span>
             </div>
         </a>
-        <nav>
+        <nav id="navbar">
             <a href="#" class="active">Ana Sayfa</a>
-            <a href="#randevu">Online Randevu</a>
+            <a href="#hakkimizda">Hakkımızda</a>
             <a href="#programlar">Program Listesi</a>
             <a href="#iletisim">İletişim</a>
         </nav>
@@ -575,6 +659,7 @@
                 <i class="fa-solid fa-basket-shopping"></i>
                 <span class="cart-badge">0</span>
             </div>
+            <i class="fa-solid fa-bars menu-toggle" onclick="toggleMenu()" style="margin-left: 15px;"></i>
         </div>
     </header>
 
@@ -582,9 +667,37 @@
         <div class="hero-left">
             <div class="orange-line"></div>
             <h1>Elite Voleybol<br>Performans<br>Kampı</h1>
-            <button class="cta-btn">Kampa Katılın</button>
+            <button class="cta-btn" onclick="location.href='#iletisim'">Kampa Katılın</button>
         </div>
         <div class="hero-right"></div>
+    </section>
+
+    <section class="about-section" id="hakkimizda">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>Kampımız Hakkında</h2>
+                <p>Elite Volley Performance Kampı, voleybolda teorik altyapıyı pratik zekâ ve üst düzey atletizmle birleştirmek isteyen sporcular için kurulmuş vizyoner bir gelişim platformudur. Kamp süresince sporcularımızın bireysel teknik eksikliklerini giderirken, onları modern voleybolun gerektirdiği hız ve dinamizme ulaştırıyoruz.</p>
+                <p>Uluslararası standartlarda kurgulanan antrenman programlarımız; sadece fiziksel gelişimi değil, aynı zamanda maç içi stres yönetimi, rakip analizi ve taktiksel konumlanma becerilerini de odağına alır. Doğru metodolojiyle potansiyelinizi zirveye taşımak için buradayız.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-card">
+                    <h3>5+</h3>
+                    <p>Farklı Yaş Kategorisi</p>
+                </div>
+                <div class="stat-card">
+                    <h3>400+</h3>
+                    <p>Mezun Sporcu</p>
+                </div>
+                <div class="stat-card">
+                    <h3>12</h3>
+                    <p>Uzman Antrenör</p>
+                </div>
+                <div class="stat-card">
+                    <h3>%100</h3>
+                    <p>Performans Artışı</p>
+                </div>
+            </div>
+        </div>
     </section>
 
     <section class="services-section" id="programlar">
@@ -646,7 +759,7 @@
             <h2>İletişim Bilgileri</h2>
             <div class="contact-method">
                 <i class="fa-solid fa-phone"></i>
-                <a href="tel:++905062414329">+90 506 241 4329</a>
+                <a href="tel:+905062414329">+90 506 241 4329</a>
             </div>
             <div class="contact-method">
                 <i class="fa-solid fa-envelope"></i>
@@ -686,6 +799,13 @@
             <p>Built with passion for volleyball.</p>
         </div>
     </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('navbar');
+            nav.classList.toggle('open');
+        }
+    </script>
 
 </body>
 </html>
